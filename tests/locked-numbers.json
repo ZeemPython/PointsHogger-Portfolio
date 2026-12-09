@@ -1,0 +1,160 @@
+{
+ "POINT_CENTS": 1.5,
+ "banks": [
+  {
+   "id": "chase",
+   "step": 1000,
+   "min": 1000,
+   "cards": {
+    "csr": "full",
+    "csp": "full",
+    "csrb": "full",
+    "cip": "full",
+    "cfu": "none",
+    "cff": "none",
+    "cfr": "none",
+    "cic": "none",
+    "ciu": "none"
+   }
+  },
+  {
+   "id": "amex",
+   "step": 1000,
+   "min": 1000,
+   "cards": {
+    "apl": "full",
+    "ago": "full",
+    "agr": "full",
+    "aed": "full",
+    "aep": "full",
+    "abp": "full",
+    "abg": "full",
+    "abr": "full",
+    "abb": "full"
+   }
+  },
+  {
+   "id": "cap1",
+   "step": 100,
+   "min": 1000,
+   "cards": {
+    "ovx": "full",
+    "oxb": "full",
+    "ove": "full",
+    "ov1": "full",
+    "osm": "full",
+    "osa": "none",
+    "oqs": "none",
+    "osc": "none"
+   }
+  },
+  {
+   "id": "citi",
+   "step": 1000,
+   "min": 1000,
+   "cards": {
+    "tse": "full",
+    "tsp": "full",
+    "tpr": "full",
+    "tst": "part",
+    "tdc": "part",
+    "tcc": "part"
+   }
+  },
+  {
+   "id": "bilt",
+   "step": 1000,
+   "min": 2000,
+   "cards": {}
+  }
+ ],
+ "transfers": {
+  "chase": {
+   "united": 1,
+   "aeroplan": 1,
+   "flyingblue": 1,
+   "avios": 1,
+   "virgin": 1,
+   "krisflyer": 1,
+   "cathay": 1,
+   "qantas": 1,
+   "iberia": 1,
+   "jetblue": 1
+  },
+  "amex": {
+   "delta": 1,
+   "aeroplan": 1,
+   "ana": 1,
+   "flyingblue": 1,
+   "avios": 1,
+   "virgin": 1,
+   "krisflyer": 1,
+   "cathay": 0.8,
+   "emirates": 0.8,
+   "qantas": 1,
+   "lifemiles": 1,
+   "qatar": 1,
+   "iberia": 1,
+   "jetblue": 0.8,
+   "aeromexico": 1.6
+  },
+  "cap1": {
+   "aeroplan": 1,
+   "flyingblue": 1,
+   "avios": 1,
+   "virgin": 1,
+   "krisflyer": 1,
+   "emirates": 0.75,
+   "qatar": 1,
+   "etihad": 1,
+   "turkish": 1,
+   "lifemiles": 1,
+   "qantas": 1,
+   "cathay": 1,
+   "jal": 0.75,
+   "eva": 0.75,
+   "jetblue": 0.6,
+   "finnair": 1,
+   "aeromexico": 1
+  },
+  "citi": {
+   "flyingblue": 1,
+   "aa": 1,
+   "lifemiles": 1,
+   "cathay": 1,
+   "emirates": 0.8,
+   "etihad": 1,
+   "eva": 1,
+   "jal": 1,
+   "qantas": 1,
+   "qatar": 1,
+   "krisflyer": 1,
+   "turkish": 1,
+   "virgin": 1,
+   "jetblue": 1
+  },
+  "bilt": {
+   "united": 1,
+   "aeroplan": 1,
+   "turkish": 1,
+   "flyingblue": 1,
+   "virgin": 1,
+   "cathay": 1,
+   "qatar": 1,
+   "emirates": 1,
+   "etihad": 1,
+   "avios": 1,
+   "atmos": 1,
+   "iberia": 1,
+   "jal": 1,
+   "lifemiles": 1,
+   "jetblue": 1
+  }
+ },
+ "cabins": [
+  "economy",
+  "premium",
+  "business",
+  "first"
+ ]
+}

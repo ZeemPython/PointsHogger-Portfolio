@@ -1,0 +1,100 @@
+/* The look shared by the sign-in page and the app: colours, type, cards, buttons and the sign-in screens.
+   The sign-in page loads only this file; the app loads it, then style.css. */
+/* Every colour, corner and font lives in this first part.
+   A theme is a hue (--h) and how bright its accent is (--al, --ac); everything else follows from those.
+   --i1 to --i3 are the icon: its background from one colour to another, and the shadow on the plane. */
+[data-color]{--h:155;--al:.53;--ac:.14;--on:#fff;--tl:.45;--dl:.8;--dc:.17;--i1:#34D399;--i2:#047857;--i3:#8FD9BC}
+[data-color=blue]{--h:258;--al:.52;--ac:.2;--dl:.72;--dc:.15;--i1:#38BDF8;--i2:#1D4ED8;--i3:#8DB4F2}
+[data-color=purple]{--h:298;--al:.52;--ac:.21;--dl:.77;--dc:.14;--i1:#A78BFA;--i2:#5B21B6;--i3:#B6A3F0}
+[data-color=pink]{--h:350;--al:.55;--ac:.21;--dl:.78;--dc:.15;--i1:#F472B6;--i2:#BE185D;--i3:#EE9CC8}
+[data-color=red]{--h:25;--al:.53;--ac:.2;--dl:.74;--dc:.16;--i1:#FB7185;--i2:#991B1B;--i3:#EE96A0}
+[data-color=orange]{--h:52;--al:.76;--ac:.17;--on:#1d1206;--dl:.79;--dc:.15;--i1:#FDBA45;--i2:#E8590C;--i3:#F6BC8A}
+[data-color=yellow]{--h:88;--al:.85;--ac:.17;--on:#1a1503;--dl:.87;--dc:.16;--i1:#FACC15;--i2:#B45309;--i3:#EBCB78}
+[data-color=grey]{--h:260;--al:.4;--ac:.02;--dl:.85;--dc:.015;--i1:#64748B;--i2:#111827;--i3:#9AAAC2}
+[data-color]{
+  --accent:oklch(var(--al) var(--ac) var(--h)); --on-accent:var(--on); --accent-text:oklch(var(--tl) min(var(--ac),.14) var(--h));
+  --band:oklch(.2 min(var(--ac),.035) var(--h)); --band2:oklch(.29 min(var(--ac),.045) var(--h)); --on-band:#fff; --on-band2:oklch(.82 .015 var(--h)); --glow:oklch(var(--dl) var(--dc) var(--h));
+  --ground:oklch(.965 min(var(--ac),.008) var(--h)); --card:#fff; --ink:oklch(.22 .015 var(--h)); --muted:oklch(.45 .015 var(--h)); --line:oklch(.88 .01 var(--h)); --edge:oklch(.925 .008 var(--h)); --field:oklch(.975 .005 var(--h)); --land:oklch(.89 .012 var(--h)); --sea:oklch(.955 .01 var(--h));
+  --tint:color-mix(in oklab,var(--accent) 11%,var(--card)); --mid:color-mix(in oklab,var(--accent) 38%,var(--card));
+  --warn:#8a4300; --warn-bg:#fff0da; --bad:#b3261e; --shadow:0 2px 6px rgb(0 0 0/.06),0 16px 40px rgb(0 0 0/.16);
+}
+html{
+  --r-lg:16px; --r-md:12px; --r-sm:10px; --font:Figtree,system-ui,-apple-system,'Segoe UI',sans-serif; color-scheme:light;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23808894' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+}
+/* the dark look, written once and used for "Dark" and for "Match device" */
+html[data-mode=dark],html[data-mode=dark] [data-color]{
+  --accent:oklch(var(--dl) var(--dc) var(--h)); --on-accent:oklch(.2 .03 var(--h)); --accent-text:oklch(max(var(--dl),.8) min(var(--dc),.13) var(--h));
+  --band:oklch(.13 .012 var(--h)); --band2:oklch(.26 .02 var(--h)); --ground:oklch(.165 .01 var(--h)); --card:oklch(.215 .014 var(--h)); --ink:oklch(.96 .005 var(--h)); --muted:oklch(.76 .012 var(--h)); --line:oklch(.35 .015 var(--h)); --edge:oklch(.27 .014 var(--h)); --field:oklch(.255 .015 var(--h)); --land:oklch(.31 .016 var(--h)); --sea:oklch(.19 .014 var(--h));
+  --tint:color-mix(in oklab,var(--accent) 16%,var(--card)); --warn:#ffc37a; --warn-bg:#3a2a14; --bad:#ff9d94; --shadow:0 2px 6px rgb(0 0 0/.3),0 16px 40px rgb(0 0 0/.55); color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){html[data-mode=auto],html[data-mode=auto] [data-color]{
+  --accent:oklch(var(--dl) var(--dc) var(--h)); --on-accent:oklch(.2 .03 var(--h)); --accent-text:oklch(max(var(--dl),.8) min(var(--dc),.13) var(--h));
+  --band:oklch(.13 .012 var(--h)); --band2:oklch(.26 .02 var(--h)); --ground:oklch(.165 .01 var(--h)); --card:oklch(.215 .014 var(--h)); --ink:oklch(.96 .005 var(--h)); --muted:oklch(.76 .012 var(--h)); --line:oklch(.35 .015 var(--h)); --edge:oklch(.27 .014 var(--h)); --field:oklch(.255 .015 var(--h)); --land:oklch(.31 .016 var(--h)); --sea:oklch(.19 .014 var(--h));
+  --tint:color-mix(in oklab,var(--accent) 16%,var(--card)); --warn:#ffc37a; --warn-bg:#3a2a14; --bad:#ff9d94; --shadow:0 2px 6px rgb(0 0 0/.3),0 16px 40px rgb(0 0 0/.55); color-scheme:dark;
+}}
+/* ---------- Basics ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable;background:var(--ground)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:16px/1.4 var(--font);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:18px;line-height:1.3;font-weight:700}
+h3{font-size:16px;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button:disabled{cursor:default}
+svg{display:block;flex:none}
+small{font-size:14px}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band :focus-visible{outline-color:var(--glow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mut,.muted{color:var(--muted)}
+.small{font-size:14px}
+.wrap{width:100%;max-width:1560px;margin:0 auto;padding-inline:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.card{background:var(--card);border-radius:var(--r-lg);padding:20px;min-width:0;border:1px solid var(--edge)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border:0;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-weight:700;text-align:center;text-decoration:none;white-space:nowrap;transition:transform .12s,background .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn.soft{background:var(--tint);color:var(--accent-text)}
+.btn.plain{background:none;color:var(--accent-text);padding-inline:12px}
+.btn.plain:hover{background:var(--tint)}
+.btn:disabled{opacity:.5;filter:none;transform:none}
+.inp{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-md);background-color:var(--field);font-weight:500;min-width:0}
+.inp:focus{border-color:var(--accent);outline-offset:-1px}
+select.inp{appearance:none;background:var(--field) var(--chev) no-repeat right 14px center;padding-right:36px;text-overflow:ellipsis}
+option{background:var(--card);color:var(--ink)}
+.err{color:var(--bad);font-weight:600}
+.band{background:var(--band);color:var(--on-band)}
+.top{display:flex;align-items:center;gap:8px 28px;min-height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:19px;font-weight:800;letter-spacing:-.01em;color:inherit;text-decoration:none;white-space:nowrap}
+.mark{width:32px;height:32px}
+.mark .i1{stop-color:var(--i1)}
+.mark .i2{stop-color:var(--i2)}
+.mark .i3{fill:var(--i3)}
+.lede{margin:4px 0 12px;color:var(--on-band2)}
+.door .band{background:none;color:var(--ink)}
+.door .top{justify-content:center}
+.door .lede{margin:0;color:var(--muted);text-align:center}
+main{flex:1;display:flex;flex-direction:column;gap:16px;padding-block:24px 40px}
+footer{padding-block:16px 24px;color:var(--muted);font-size:14px}
+.do{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border-radius:var(--r-md);background:var(--tint)}
+.do b,.do strong{font-size:17px;line-height:1.35}
+.login{width:100%;max-width:440px;margin:clamp(8px,7vh,72px) auto 0;display:flex;flex-direction:column;gap:12px;padding:32px}
+.login h1{font-size:24px;font-weight:700}
+.lform{display:flex;flex-direction:column;gap:12px;max-width:440px}
+.lf{display:flex;flex-direction:column;gap:6px}
+.lf label{font-weight:600}
+.lf .inp{width:100%;height:48px}
+.login .btn{min-height:48px}
+.steps{display:flex;flex-direction:column;gap:12px;padding-left:22px;list-style:decimal}
+.qr{width:200px;margin:12px 0;border-radius:var(--r-sm);overflow:hidden}
+.key32{display:block;margin-top:4px;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;padding:16px;border-radius:var(--r-md);background:var(--tint)}
+.codes code{font-size:15px;font-weight:600;white-space:nowrap}
+@media (max-width:400px){.logo{font-size:17px;gap:6px}.mark{width:24px;height:24px}}
+@media (max-width:359px){.logo{font-size:16px}.mark{display:none}}
+@media (max-width:760px){.wrap{padding-inline:16px}h1{font-size:24px}.login{padding:24px 20px}}

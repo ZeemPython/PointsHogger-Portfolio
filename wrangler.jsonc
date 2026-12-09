@@ -1,0 +1,21 @@
+{
+  // Settings for Cloudflare. No secrets in here: they go in the dashboard under Settings > Variables and Secrets.
+  "name": "pointshogger",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  // Every request goes through worker.js, which adds the safety headers.
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true },
+  // preview_database_id keeps the copy on this computer (port 8765) on its own empty local database, not the online one.
+  "d1_databases": [{ "binding": "DB", "database_name": "pointshogger", "database_id": "REPLACE-WITH-YOUR-D1-DATABASE-ID", "preview_database_id": "DB" }],
+  // Saved seats.aero answers, 12 hours each, so the same search isn't paid for twice (free: 1 GB, 1,000 writes a day). Made once with: npx wrangler@4.151.1 kv namespace create pointshogger-saved
+  "kv_namespaces": [{ "binding": "SAVED", "id": "REPLACE-WITH-YOUR-KV-NAMESPACE-ID" }],
+  // Emails the owner's own (already verified) address that someone asked to join. It can't send anywhere else, and the email carries no code or power.
+  "send_email": [{ "name": "ALERT", "destination_address": "owner@example.com" }],
+  // The one real address (a new name on the owner's domain; nothing else on example.com is touched). Cloudflare adds its DNS record when this is uploaded.
+  "routes": [{ "pattern": "pointshogger.example.com", "custom_domain": true }],
+  // Only the real address works: no spare workers.dev or preview addresses.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Keeps the server's own error lines for 7 days (free), so a fault can be traced. Invocation logs stay off: no record of each visit.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

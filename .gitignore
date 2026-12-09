@@ -1,0 +1,7 @@
+.wrangler/
+.dev.vars*
+.env*
+node_modules/
+test-results/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
